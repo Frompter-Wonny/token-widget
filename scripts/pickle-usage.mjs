@@ -4,7 +4,6 @@
 import { existsSync, readFileSync, writeFileSync, renameSync, chmodSync, mkdirSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { homedir } from "node:os";
-import { PickleClient } from "./openpickle/ts/src/client.ts";
 
 const sessionFile = process.env.PICKLE_SESSION_FILE
   ?? join(homedir(), ".config", "openpickle", "session.json");
@@ -19,6 +18,12 @@ if (!saved?.login_session_token) {
   console.log(JSON.stringify({ provider: "pickle", status: "connection_needed" }));
   process.exit(0);
 }
+
+// OpenPickle 클라이언트 위치: 기본값은 레포 루트의 openpickle/ 폴더.
+// 다른 곳에 뒀으면 OPENPICKLE_CLIENT 환경변수로 client.ts 경로를 지정한다.
+const clientPath = process.env.OPENPICKLE_CLIENT
+  ?? new URL("../openpickle/ts/src/client.ts", import.meta.url).pathname;
+const { PickleClient } = await import(clientPath);
 
 const client = new PickleClient({
   loginSession: {

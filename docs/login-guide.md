@@ -31,7 +31,12 @@
 
 ## Pickle (openpickle)
 
-- junhoyeo/openpickle을 참고한다. 휴대폰 문자 코드 로그인이 필요하다.
+- junhoyeo/openpickle을 이 레포 루트에 `openpickle/` 폴더로 클론한다.
+  `git clone https://github.com/junhoyeo/openpickle openpickle`
+  이 폴더는 `.gitignore`에 있어서 이 레포에 다시 커밋되지 않는다.
+- `scripts/pickle-usage.mjs`는 기본으로 `openpickle/ts/src/client.ts`를 불러온다.
+  다른 곳에 뒀으면 `OPENPICKLE_CLIENT=<client.ts 경로>`로 지정한다.
+- 휴대폰 문자 코드 로그인이 필요하다.
 - 계정마다 세션 파일을 따로 둔다. 예: `~/.config/openpickle1/session.json`
 - 읽을 때는 `PICKLE_SESSION_FILE=<세션 파일> node scripts/pickle-usage.mjs`로 실행한다.
 - 세션 토큰은 한 곳에서만 쓴다. 다른 기기에서 가져온 경우 그쪽 복사본은 지운다.
