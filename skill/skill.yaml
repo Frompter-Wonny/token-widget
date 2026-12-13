@@ -1,0 +1,5 @@
+name: "ai_usage_widget"
+title: "AI 사용량 위젯 만들기"
+description: "인터뷰로 붙일 AI 서비스를 정하고 로그인을 도와준 뒤 남은 사용량을 홈화면 위젯 공간으로 만든다."
+category: "Work and knowledge"
+include_in_prompt: false
