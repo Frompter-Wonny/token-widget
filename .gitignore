@@ -1,0 +1,9 @@
+# 로그인 정보와 세션은 절대 커밋하지 않는다
+*.session.json
+session.json
+auth.json
+.credentials.json
+.env
+profiles/
+node_modules/
+.DS_Store
